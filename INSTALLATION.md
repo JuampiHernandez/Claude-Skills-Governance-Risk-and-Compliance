@@ -173,6 +173,30 @@ To update a specific installed plugin:
 /plugin update iso27001@grc-skills
 ```
 
+## Checking Skills Against the Current Source Text (Optional)
+
+Every skill carries a **Last verified** date, and regulators can publish changes between monthly releases. To compare a skill's guidance with the official text as it reads today, connect [Firecrawl](https://www.firecrawl.dev/?utm_source=grc-skills&utm_medium=integration) next to the skills. Claude can then read regulator pages such as EUR-Lex and eCFR as markdown with the source URL, and search the Firecrawl Government & Legal Index for US statutes and regulations.
+
+In Claude Code:
+
+```shell
+claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp --header "Authorization: Bearer fc-YOUR_API_KEY"
+```
+
+Without the header, the same command connects keyless with search, scrape and parse at a daily limit. An [API key](https://www.firecrawl.dev/app/api-keys?utm_source=grc-skills&utm_medium=integration) raises the limits and adds the dedicated Government & Legal Index search and [Firecrawl Alexandria](https://alexandria.firecrawl.dev/categories/public-records?utm_source=grc-skills&utm_medium=integration), a catalog of public-records and regulatory data providers. Setup for other clients is in the [Firecrawl MCP docs](https://docs.firecrawl.dev/mcp-server?utm_source=grc-skills&utm_medium=integration).
+
+Then ask, for example:
+
+```text
+Using the eu-ai-act skill, read Article 50 in the current EUR-Lex text of Regulation (EU) 2024/1689 and tell me whether anything differs from the skill's guidance. Cite the source URL.
+```
+
+```text
+Using the hipaa-compliance skill, read the current eCFR text of 45 CFR 164.312, compare it with the skill's guidance and flag any differences. Cite the source URL.
+```
+
+This complements the monthly review. Confirm anything you rely on with the issuing authority or qualified counsel.
+
 ---
 
 ## Uninstalling
